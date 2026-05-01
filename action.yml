@@ -1,0 +1,61 @@
+name: Markdown Table Sorter
+description: Automatically sorts Markdown tables alphabetically or by a selected column.
+author: Brandon Himpfen
+
+branding:
+  icon: align-left
+  color: blue
+
+inputs:
+  files:
+    description: Glob pattern for Markdown files to scan.
+    required: false
+    default: '**/*.md'
+  column:
+    description: Column to sort by. Use a 1-based column number or an exact header name.
+    required: false
+    default: '1'
+  order:
+    description: Sort order. Supported values are asc and desc.
+    required: false
+    default: asc
+  mode:
+    description: Sort mode. Supported values are column and alphabetic. Alphabetic sorts by the full row text.
+    required: false
+    default: column
+  case-sensitive:
+    description: Whether sorting should be case-sensitive.
+    required: false
+    default: 'false'
+  check:
+    description: If true, fail when files contain unsorted tables instead of modifying them.
+    required: false
+    default: 'false'
+  min-rows:
+    description: Minimum number of body rows required before a table is sorted.
+    required: false
+    default: '2'
+
+outputs:
+  changed-files:
+    description: Number of files changed or that would need changes in check mode.
+    value: ${{ steps.sort.outputs.changed-files }}
+  changed-tables:
+    description: Number of tables changed or that would need changes in check mode.
+    value: ${{ steps.sort.outputs.changed-tables }}
+
+runs:
+  using: composite
+  steps:
+    - name: Sort Markdown tables
+      id: sort
+      shell: bash
+      run: |
+        python "$GITHUB_ACTION_PATH/scripts/sort_markdown_tables.py" \
+          --files "${{ inputs.files }}" \
+          --column "${{ inputs.column }}" \
+          --order "${{ inputs.order }}" \
+          --mode "${{ inputs.mode }}" \
+          --case-sensitive "${{ inputs.case-sensitive }}" \
+          --check "${{ inputs.check }}" \
+          --min-rows "${{ inputs.min-rows }}"

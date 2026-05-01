@@ -1,0 +1,29 @@
+name: Sort Markdown Tables
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  sort-markdown-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sort Markdown tables
+        uses: brandonhimpfen/markdown-table-sorter@v1
+        with:
+          files: '**/*.md'
+          column: Name
+          order: asc
+
+      - name: Commit sorted tables
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Sort Markdown tables

@@ -1,0 +1,18 @@
+name: Check Markdown Table Sorting
+
+on:
+  pull_request:
+
+jobs:
+  check-markdown-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Markdown table sorting
+        uses: brandonhimpfen/markdown-table-sorter@v1
+        with:
+          files: '**/*.md'
+          column: Name
+          check: 'true'

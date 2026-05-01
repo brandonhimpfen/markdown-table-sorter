@@ -1,0 +1,38 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run syntax check
+        run: python -m py_compile scripts/sort_markdown_tables.py
+
+      - name: Create sample Markdown file
+        run: |
+          cat > sample.md <<'MARKDOWN'
+          | Name | Type |
+          | --- | --- |
+          | Zebra | Animal |
+          | Apple | Fruit |
+          MARKDOWN
+
+      - name: Run action locally
+        uses: ./
+        with:
+          files: sample.md
+          column: Name
+          order: asc
+
+      - name: Verify sorted output
+        run: |
+          grep -n '| Apple | Fruit |' sample.md
+          grep -n '| Zebra | Animal |' sample.md
