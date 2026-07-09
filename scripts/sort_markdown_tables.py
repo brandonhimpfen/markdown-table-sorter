@@ -59,7 +59,7 @@ def is_alignment_cell(cell: str) -> bool:
         cell = cell[1:]
     if cell.endswith(":"):
         cell = cell[:-1]
-    return len(cell) >= 3 and set(cell) == {"-"}
+    return len(cell) >= 1 and set(cell) == {"-"}
 
 
 def is_alignment_row(row: str) -> bool:
