@@ -174,7 +174,7 @@ After sorting by the first column:
 
 ## Notes
 
-Markdown Table Sorter preserves the table header and alignment row. It sorts only the body rows.
+Markdown Table Sorter preserves the table header and alignment row. It sorts only the body rows. File updates preserve line endings and whether the last line ends with a newline.
 
 The action ignores common generated or dependency directories such as `.git`, `node_modules`, `.venv`, `venv`, `dist`, and `build`.
 

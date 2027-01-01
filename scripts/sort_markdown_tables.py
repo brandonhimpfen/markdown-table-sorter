@@ -154,11 +154,9 @@ def sort_markdown_tables(
 
             while index < len(lines) and is_table_row(lines[index].rstrip("\n\r")):
                 raw = lines[index]
-                ending = "\n" if raw.endswith("\n") else ""
-                if raw.endswith("\r\n"):
-                    ending = "\r\n"
-                block_lines.append(raw.rstrip("\n\r"))
-                endings.append(ending)
+                row = raw.rstrip("\n\r")
+                block_lines.append(row)
+                endings.append(raw[len(row):])
                 index += 1
 
             sorted_block, changed = sort_table_block(
@@ -226,7 +224,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     changed_tables = 0
 
     for path in files:
-        original = path.read_text(encoding="utf-8")
+        with path.open(encoding="utf-8", newline="") as source:
+            original = source.read()
         try:
             result = sort_markdown_tables(
                 original,
@@ -246,7 +245,8 @@ def main(argv: Iterable[str] | None = None) -> int:
             if check:
                 print(f"::error file={path}::Markdown tables are not sorted.", file=sys.stderr)
             else:
-                path.write_text(result.content, encoding="utf-8")
+                with path.open("w", encoding="utf-8", newline="") as destination:
+                    destination.write(result.content)
                 print(f"Sorted {result.changed_tables} table(s) in {path}")
 
     write_github_output(changed_files, changed_tables)
