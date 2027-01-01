@@ -143,9 +143,21 @@ def sort_markdown_tables(
     output: List[str] = []
     changed_tables = 0
     index = 0
+    fence = ""
 
     while index < len(lines):
         line_text = lines[index].rstrip("\n\r")
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line_text)
+        if fence or marker:
+            if fence:
+                if marker and marker[1].startswith(fence) and not marker[2].strip():
+                    fence = ""
+            elif marker[1][0] == "~" or "`" not in marker[2]:
+                fence = marker[1]
+            output.append(lines[index])
+            index += 1
+            continue
+
         next_line_text = lines[index + 1].rstrip("\n\r") if index + 1 < len(lines) else ""
 
         if is_table_row(line_text) and is_alignment_row(next_line_text):

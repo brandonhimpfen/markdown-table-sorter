@@ -152,6 +152,8 @@ Alphabetic mode sorts by the full body row text instead of a single column.
 
 ## Supported Table Format
 
+Tables in backtick or tilde fenced code examples are left unchanged.
+
 The action supports standard Markdown pipe tables:
 
 ```markdown
